@@ -21,4 +21,3 @@ www/files/music/*
 !www/files/music/piep.mp3
 www/.well-known
 www/intern/kampfrichter/ajax/ajax-neu_dynamic-rangliste.php
-setup/database/*
