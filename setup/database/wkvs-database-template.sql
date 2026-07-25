@@ -51,14 +51,15 @@ CREATE TABLE `prefix-placeholder_einmal_links` (
 --
 -- Trigger `prefix-placeholder_einmal_links`
 --
-DELIMITER $$
-CREATE TRIGGER `before_insert_login_tokens` BEFORE INSERT ON `prefix-placeholder_einmal_links` FOR EACH ROW BEGIN
-    IF NEW.url IS NULL THEN
-        SET NEW.url = HEX(RANDOM_BYTES(32));
-    END IF;
-END
-$$
-DELIMITER ;
+
+CREATE TRIGGER `before_insert_login_tokens` 
+BEFORE INSERT ON `prefix-placeholder_einmal_links` 
+FOR EACH ROW 
+BEGIN 
+    IF NEW.url IS NULL THEN 
+        SET NEW.url = HEX(RANDOM_BYTES(32)); 
+    END IF; 
+END;
 
 -- --------------------------------------------------------
 
@@ -206,7 +207,7 @@ CREATE TABLE `prefix-placeholder_verbuchte_startgebueren` (
   `preis` float DEFAULT NULL,
   `user_id` int(11) NOT NULL,
   `item_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`item_ids`)),
-  `used_verein_konten` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '\'{}\'',
+  `used_verein_konten` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
   `order_status` int(11) NOT NULL DEFAULT 0,
   `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
   `edited_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
