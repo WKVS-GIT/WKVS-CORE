@@ -5,6 +5,7 @@ config/.env.redis
 config/.env.pw-encryption-key
 config/.env.wk-id
 config/.env.mail
+config/.env.db-wkvs-user
 websocket/node_modules
 websocket/package-lock.json
 websocket/package.json
