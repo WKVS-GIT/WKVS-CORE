@@ -7,9 +7,7 @@ config/.env.wk-id
 config/.env.mail
 config/.env.db-wkvs-user
 websocket/node_modules
-websocket/package-lock.json
-websocket/package.json
-composer
+composer/vendor
 private-files/rechnungen/*
 private-files/config-uploads/*
 .php-ini

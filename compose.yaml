@@ -11,8 +11,17 @@ services:
       - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - apache
+      - node
     networks:
       - wkvs
+
+  composer-init:
+    image: composer:latest
+    container_name: wkvs-composer-init
+    volumes:
+      - .:/app
+    working_dir: /app/composer
+    command: composer install --no-interaction --prefer-dist
 
   apache:
     build: ./config/apache
@@ -22,6 +31,8 @@ services:
       - ./config/apache/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini
     depends_on:
       db-init:
+        condition: service_completed_successfully
+      composer-init:
         condition: service_completed_successfully
     networks:
       - wkvs
@@ -62,6 +73,23 @@ services:
     env_file:
       - ./config/.env.redis
     command: ["sh", "-c", "exec redis-server --requirepass \"$REDDIS_PASSWORD\""]
+    networks:
+      - wkvs
+
+  node:
+    image: node:latest
+    container_name: wkvs-node
+    restart: unless-stopped
+    volumes:
+      - .:/var/wkvs
+    working_dir: /var/wkvs/websocket
+    env_file:
+      - ./config/.env.redis
+    environment:
+      - REDDIS_HOST=redis
+    command: sh -c "npm install && npm install -g pm2 && pm2-runtime start index.js --max-memory-restart 1G --node-args=\"--max-old-space-size=1024\" --name=\"WebSocket WKVS\""
+    depends_on:
+      - redis
     networks:
       - wkvs
 

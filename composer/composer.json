@@ -1,0 +1,12 @@
+{
+    "require": {
+        "vlucas/phpdotenv": "^5.6",
+        "phpmailer/phpmailer": "^7.0",
+        "shuchkin/simplexlsx": "^1.1",
+        "sprain/swiss-qr-bill": "^5.3",
+        "james-heinrich/getid3": "^1.9",
+        "chriskonnertz/string-calc": "^2.0",
+        "tecnickcom/tcpdf": "^6.11",
+        "predis/predis": "^3.5"
+    }
+}
