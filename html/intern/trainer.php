@@ -268,12 +268,6 @@ else:
 
             $all_warenkorb_items = db_select($mysqli, $db_tabelle_warenkorb_startgebueren, '`item_id`', '`user_id` = ?', [$iduser]);
 
-            if (!$result) {
-                include $baseDir . "/error-pages/500.html";
-                http_response_code(500);
-                exit;
-            }
-
             $basket_entries = [];
             $subtotalprice = 0;
             $abzuege = 0;

@@ -4,7 +4,7 @@ function regenerate_noten_cache($mysqli, $db_tabelle_wertungstypen, $baseDir) {
 
     $notenRechnerCache = new NotenRechner();
     
-    $all = db_select($mysqli, $db_tabelle_wertungstypen, "id, default_value, pro_geraet, geraete_json, anzahl_laeufe_json, berechnung, nullstellen, zeige_in_rank_live, display_string");
+    $all = db_select($mysqli, $db_tabelle_wertungstypen, "id, default_value, pro_geraet, geraete_json, anzahl_laeufe_json, berechnung, nullstellen, display_string");
     
     $ascArrayDefaultValues = array_column($all, 'default_value', 'id');
     $ascArrayProGeraet = array_column($all, 'pro_geraet', 'id');

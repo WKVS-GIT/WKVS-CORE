@@ -33,9 +33,9 @@ try {
 // Create a Redis connection
 $redis = new PredisClient([
     'scheme' => 'tcp',
-    'host'   => $_ENV['REDDIS_HOST'],
-    'port'   => $_ENV['REDDIS_PORT'],
-    'password' => $_ENV['REDDIS_PASSWORD']
+    'host'   => $_ENV['REDIS_HOST'],
+    'port'   => $_ENV['REDIS_PORT'],
+    'password' => $_ENV['REDIS_PASSWORD']
 ]);
 
 /**
